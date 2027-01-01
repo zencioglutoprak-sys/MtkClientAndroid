@@ -27,7 +27,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -58,7 +57,7 @@ import com.mtkclientandroid.engine.CommandSupport
 import com.mtkclientandroid.engine.DeviceUiState
 import com.mtkclientandroid.engine.MtkViewModel
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CommandsScreen(
     vm: MtkViewModel,
@@ -138,7 +137,8 @@ fun CommandsScreen(
                 modifier = Modifier.fillMaxSize()
             ) {
                 items(commands, key = { it.cmd }) { cmd ->
-                    CommandTile(cmd, vm.appliedFlags(cmd).isNotEmpty(), cmd.cmd in pinned, true) {
+                    val cmdLine = buildLine(cmd, emptyMap()) ?: cmd.cmd
+                    CommandTile(cmd, vm.appliedFlags(cmdLine).isNotEmpty(), cmd.cmd in pinned, true) {
                         onOpenReview(cmd)
                     }
                 }
@@ -150,7 +150,8 @@ fun CommandsScreen(
                 modifier = Modifier.fillMaxSize()
             ) {
                 items(commands, key = { it.cmd }) { cmd ->
-                    CommandTile(cmd, vm.appliedFlags(cmd).isNotEmpty(), cmd.cmd in pinned, false) {
+                    val cmdLine = buildLine(cmd, emptyMap()) ?: cmd.cmd
+                    CommandTile(cmd, vm.appliedFlags(cmdLine).isNotEmpty(), cmd.cmd in pinned, false) {
                         onOpenReview(cmd)
                     }
                 }
