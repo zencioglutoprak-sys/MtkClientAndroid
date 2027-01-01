@@ -12,7 +12,7 @@ android {
     defaultConfig {
         applicationId = "com.mtkclientandroid"
         minSdk = 26
-        targetSdk = 37
+        targetSdk = 35
         versionCode = 3
         versionName = "1.1"
 
