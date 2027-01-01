@@ -7,7 +7,7 @@ plugins {
 
 android {
     namespace = "com.mtkclientandroid"
-    compileSdk = 37
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.mtkclientandroid"
