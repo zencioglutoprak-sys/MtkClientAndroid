@@ -24,7 +24,6 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -51,7 +50,7 @@ import com.mtkclientandroid.engine.ColorPreset
 import com.mtkclientandroid.engine.MtkViewModel
 import com.mtkclientandroid.engine.ThemeMode
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsHomeScreen(
     vm: MtkViewModel,
@@ -129,7 +128,7 @@ fun SettingsHomeScreen(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TerminalSettingsScreen(vm: MtkViewModel, modifier: Modifier = Modifier, onBack: () -> Unit) {
     val s by vm.terminalSettings.collectAsState()
@@ -169,7 +168,7 @@ fun TerminalSettingsScreen(vm: MtkViewModel, modifier: Modifier = Modifier, onBa
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProtocolsScreen(vm: MtkViewModel, modifier: Modifier = Modifier, onBack: () -> Unit) {
     val s by vm.protocol.collectAsState()
@@ -370,7 +369,6 @@ fun AboutScreen(modifier: Modifier = Modifier, onBack: () -> Unit) {
     }
 }
 
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 private fun SettingSwitch(
     title: String,
